@@ -1,0 +1,198 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome, Compost Center 🌱
+            </h1>
+
+            <p>
+                Collect remaining food waste and convert it into eco-friendly compost.
+                Help reduce waste while protecting the environment.
+            </p>
+
+            <div class="actions">
+
+                <p-button
+                    label="Refresh"
+                    icon="pi pi-refresh"
+                    styleClass="green-btn"
+                    (onClick)="loadDonations()">
+                </p-button>
+
+                <p-button
+                    label="History"
+                    icon="pi pi-history"
+                    styleClass="green-outline-btn"
+                    routerLink="/compost/history">
+                </p-button>
+
+            </div>
+
+        </div>
+
+        <div class="profile-section">
+
+            <div class="profile-avatar">
+                🌱
+            </div>
+
+            <h3>Compost Center</h3>
+
+            <small>Waste Recycling Unit</small>
+
+        </div>
+
+    </div>
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="cards">
+
+        <div class="stat-card pending">
+
+            <div class="icon">
+                <i class="pi pi-clock"></i>
+            </div>
+
+            <h3>Pending Pickups</h3>
+
+            <h1>{{ donations.length }}</h1>
+
+        </div>
+
+        <div class="stat-card collected">
+
+            <div class="icon">
+                <i class="pi pi-check-circle"></i>
+            </div>
+
+            <h3>Ready to Collect</h3>
+
+            <h1>{{ donations.length }}</h1>
+
+        </div>
+
+        <div class="stat-card compost">
+
+            <div class="icon">
+                <i class="pi pi-leaf"></i>
+            </div>
+
+            <h3>Organic Waste</h3>
+
+            <h1>{{ donations.length }}</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-card">
+
+        <h2>
+            Pending Compost Donations
+        </h2>
+
+        <p-table
+            [value]="donations"
+            [rows]="5"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template
+                pTemplate="body"
+                let-d>
+
+                <tr>
+
+                    <td>{{d.eventName}}</td>
+
+                    <td>{{d.foodItems}}</td>
+
+                    <td>{{d.weight}} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            value="COMPOST_PENDING"
+                            severity="warn">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <p-button
+
+                            label="Accept Pickup"
+
+                            icon="pi pi-check"
+
+                            severity="success"
+
+                            (onClick)="compostPickup(d.id)">
+
+                        </p-button>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty">
+
+                            <i class="pi pi-leaf"></i>
+
+                            <h3>No Pending Compost Pickups</h3>
+
+                            <p>
+                                All compost collections are completed.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>

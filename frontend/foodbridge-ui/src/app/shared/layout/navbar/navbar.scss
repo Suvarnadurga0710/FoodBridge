@@ -1,0 +1,87 @@
+.navbar{
+
+    height:70px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+}
+
+.left h2{
+
+    color:#166534;
+
+    margin:0;
+
+}
+
+.center{
+
+    width:35%;
+
+}
+
+.center input{
+
+    width:100%;
+
+}
+
+.right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+}
+
+.notification{
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    color:#444;
+
+}
+
+.user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.user h4{
+
+    margin:0;
+
+    font-size:15px;
+
+}
+
+.user small{
+
+    color:gray;
+
+}

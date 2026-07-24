@@ -1,0 +1,241 @@
+<p-toast></p-toast>
+
+<div class="container">
+
+    <p-card>
+
+        <ng-template pTemplate="header">
+
+            <div class="header">
+
+                <div>
+
+                    <h2>
+                        
+                        My Reserved Donations
+                    </h2>
+
+                    <p>
+                        View and manage all food donations reserved by your NGO.
+                    </p>
+
+                </div>
+
+                <div class="search-box">
+
+                    <span class="p-input-icon-left">
+
+                       
+
+                        <input
+                            pInputText
+                            type="text"
+                            placeholder="Search by Event..."
+                            [(ngModel)]="searchText">
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </ng-template>
+
+        <p-table
+
+            [value]="filteredDonations()"
+
+            [rows]="8"
+
+            [paginator]="true"
+
+            [rowsPerPageOptions]="[5,8,10,20]"
+
+            responsiveLayout="scroll"
+
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Servings</th>
+
+                    <th>Weight</th>
+
+                    <th>Address</th>
+
+                    <th>Status</th>
+
+                    <th style="width:220px">Action</th>
+
+                </tr>
+
+            </ng-template>
+
+         <ng-template pTemplate="body" let-donation>
+
+                <tr>
+
+                    <td>{{donation.eventName}}</td>
+
+                    <td>{{donation.foodItems}}</td>
+
+                    <td>{{donation.estimatedServings}}</td>
+
+                    <td>{{donation.weight}} Kg</td>
+
+                    <td>{{donation.address}}</td>
+
+                    <td>
+
+                        <p-tag
+
+                            [value]="getStatusLabel(donation.status)"
+
+                            [severity]="severity(donation.status)">
+
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <button
+
+                            *ngIf="donation.status=='RESERVED'"
+
+                            pButton
+
+                            type="button"
+
+                            icon="pi pi-truck"
+
+                            label="Pickup"
+
+                            class="pickup-btn"
+
+                            (click)="pickup(donation.id)">
+
+                        </button>
+
+                        <button
+
+                            *ngIf="donation.status=='NGO_PICKED_UP'"
+
+                            pButton
+
+                            type="button"
+
+                            icon="pi pi-check-circle"
+
+                            label="Complete"
+
+                            class="complete-btn"
+
+                            (click)="completeDonation(donation.id)">
+
+                        </button>
+
+                        <p-tag
+
+                            *ngIf="donation.status=='NGO_COMPLETED'"
+
+                            value="Completed"
+
+                            severity="success">
+
+                        </p-tag>
+
+                        <p-tag
+
+                            *ngIf="donation.status=='VOLUNTEER_PENDING'"
+
+                            value="Volunteer Pending"
+
+                            severity="danger">
+
+                        </p-tag>
+
+                        <p-tag
+
+                            *ngIf="donation.status=='VOLUNTEER_COMPLETED'"
+
+                            value="Volunteer Delivered"
+
+                            severity="success">
+
+                        </p-tag>
+
+                        <p-tag
+
+                            *ngIf="donation.status=='AQUA_PENDING'"
+
+                            value="Waiting for Aqua Feed"
+
+                            severity="info">
+
+                        </p-tag>
+
+                        <p-tag
+
+                            *ngIf="donation.status=='AQUA_PICKED_UP'"
+
+                            value="Sent to Aqua Feed"
+
+                            severity="success">
+
+                        </p-tag>
+
+                       <p-tag
+    *ngIf="donation.status=='COMPOST_PENDING'"
+    value="Waiting for Compost"
+    severity="warn">
+</p-tag>
+                        <p-tag
+
+                            *ngIf="donation.status=='COMPOST_PICKED_UP'"
+
+                            value="Sent to Compost"
+
+                            severity="secondary">
+
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty">
+
+                            <i class="pi pi-inbox"></i>
+
+                            <h3>No Reserved Donations</h3>
+
+                            <p>Your reserved donations will appear here.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </p-card>
+
+</div>

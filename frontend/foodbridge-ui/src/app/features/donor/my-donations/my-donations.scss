@@ -1,0 +1,267 @@
+:host {
+  display: block;
+  padding: 30px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  margin: 0;
+  color: #166534;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.page-header p {
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+:host ::ng-deep .p-card {
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  border: none;
+}
+
+/* ===========================
+   Filters
+=========================== */
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.filters input,
+.filters .p-select {
+  width: 280px;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+:host ::ng-deep .p-datatable {
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+}
+
+:host ::ng-deep .p-datatable thead tr {
+
+  background: #16a34a;
+
+  color: white;
+
+}
+
+:host ::ng-deep .p-datatable th {
+
+  padding: 16px;
+
+}
+
+:host ::ng-deep .p-datatable td {
+
+  padding: 15px;
+
+}
+
+:host ::ng-deep .p-datatable tbody tr:hover {
+
+  background: #f0fdf4;
+
+}
+
+/* ===========================
+   Journey
+=========================== */
+
+.journey {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin: 12px 0;
+
+}
+
+.step {
+
+  flex: 1;
+
+  margin: 0 5px;
+
+  text-align: center;
+
+  padding: 10px;
+
+  border-radius: 20px;
+
+  background: #e5e7eb;
+
+  color: #6b7280;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  transition: .3s;
+
+}
+
+.step.active {
+
+  background: #16a34a;
+
+  color: white;
+
+}
+
+/* ===========================
+   Empty State
+=========================== */
+
+.empty {
+
+  padding: 50px;
+
+  text-align: center;
+
+}
+
+.empty i {
+
+  font-size: 60px;
+
+  color: #16a34a;
+
+}
+
+.empty h3 {
+
+  margin-top: 15px;
+
+}
+
+.empty p {
+
+  color: gray;
+
+}
+
+/* ===========================
+   Tags
+=========================== */
+
+:host ::ng-deep .p-tag {
+
+  font-weight: 600;
+
+  border-radius: 20px;
+
+  padding: 6px 12px;
+
+}
+
+/* ===========================
+   Button
+=========================== */
+
+:host ::ng-deep .p-button {
+
+  transition: .3s;
+
+}
+
+:host ::ng-deep .p-button:hover {
+
+  transform: translateY(-2px);
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:992px){
+
+.filters{
+
+flex-direction:column;
+
+align-items:stretch;
+
+}
+
+.filters input,
+
+.filters .p-select{
+
+width:100%;
+
+}
+
+.page-header{
+
+flex-direction:column;
+
+gap:20px;
+
+align-items:flex-start;
+
+}
+
+.journey{
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+.step{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+:host{
+
+padding:15px;
+
+}
+
+.page-header h2{
+
+font-size:24px;
+
+}
+
+}

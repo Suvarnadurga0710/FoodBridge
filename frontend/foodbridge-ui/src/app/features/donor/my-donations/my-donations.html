@@ -1,0 +1,235 @@
+<p-toast></p-toast>
+
+<div class="my-donations-page">
+
+    <div class="page-header">
+
+        <div>
+            <h2> My Donations</h2>
+            <p>Track the status of all your donated food.</p>
+        </div>
+
+        <button
+            pButton
+            label="Donate Food"
+            icon="pi pi-plus"
+            severity="success"
+            routerLink="/donor/donate-food">
+        </button>
+
+    </div>
+
+    <!-- Filters -->
+
+    <p-card>
+
+        <div class="filters">
+
+            <span class="p-input-icon-left">
+
+                <i class="pi pi-search"></i>
+
+                <input
+                    pInputText
+                    [(ngModel)]="searchText"
+                    placeholder="Search Event">
+
+            </span>
+
+            <p-select
+                [options]="statusList"
+                [(ngModel)]="selectedStatus"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Filter Status">
+            </p-select>
+
+        </div>
+
+    </p-card>
+
+    <br>
+
+    <!-- Donations Table -->
+
+    <p-card>
+
+        <p-table
+            [value]="filteredDonations()"
+            responsiveLayout="scroll"
+            [rows]="10"
+            [paginator]="true">
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Servings</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                    <th>NGO</th>
+
+                    <th>Destination</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template
+                pTemplate="body"
+                let-donation>
+
+                <tr>
+
+                    <td>
+
+                        <b>{{donation.eventName}}</b>
+
+                    </td>
+
+                    <td>
+
+                        {{donation.foodItems}}
+
+                    </td>
+
+                    <td>
+
+                        {{donation.estimatedServings}}
+
+                    </td>
+
+                    <td>
+
+                        {{donation.weight}} Kg
+
+                    </td>
+
+                    <td>
+
+                        <p-tag
+
+                            [value]="donation.status"
+
+                            [severity]="getSeverity(donation.status)">
+
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        {{donation.ngoName || '-'}}
+
+                    </td>
+
+                    <td>
+
+                        <span *ngIf="donation.resourceCenterName">
+
+                            {{donation.resourceCenterName}}
+
+                        </span>
+
+                        <span *ngIf="!donation.resourceCenterName">
+
+                            -
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="journey">
+
+                            <div
+                                class="step"
+                                [class.active]="isReached(donation.status,'AVAILABLE')">
+
+                                AVAILABLE
+
+                            </div>
+
+                            <div
+                                class="step"
+                                [class.active]="isReached(donation.status,'RESERVED')">
+
+                                RESERVED
+
+                            </div>
+
+                            <div
+                                class="step"
+                                [class.active]="isReached(donation.status,'PICKED')">
+
+                                PICKED UP
+
+                            </div>
+
+                            <div
+                                class="step"
+                                [class.active]="isReached(donation.status,'DELIVERED')">
+
+                                DELIVERED
+
+                            </div>
+
+                            <div
+                                class="step"
+                                [class.active]="isReached(donation.status,'COMPLETED')">
+
+                                FINAL
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty">
+
+                            <i class="pi pi-inbox"></i>
+
+                            <h3>No Donations Found</h3>
+
+                            <p>
+
+                                Donate food to see your history.
+
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </p-card>
+
+</div>

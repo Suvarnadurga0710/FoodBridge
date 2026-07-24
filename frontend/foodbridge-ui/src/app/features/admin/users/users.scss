@@ -1,0 +1,55 @@
+.dashboard{
+    padding:30px;
+    background:#f8fbff;
+    min-height:100vh;
+}
+
+.hero-banner{
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6,#60a5fa);
+
+    color:#fff;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    margin-bottom:30px;
+
+}
+
+.table-card{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.table-card h2{
+
+    color:#2563eb;
+
+    margin-bottom:20px;
+
+}
+
+:host ::ng-deep .p-datatable th{
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+    text-align:center;
+
+}
+
+:host ::ng-deep .p-datatable td{
+
+    text-align:center;
+
+}

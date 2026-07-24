@@ -1,0 +1,89 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>🏢 NGO Management</h1>
+
+            <p>
+                Verify and manage all registered NGOs.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <p-table
+            [value]="ngos"
+            [rows]="8"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Contact</th>
+
+                    <th>Email</th>
+
+                    <th>City</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-ngo>
+
+                <tr>
+
+                    <td>{{ngo.organizationName}}</td>
+
+                    <td>{{ngo.contactPerson}}</td>
+
+                    <td>{{ngo.email}}</td>
+
+                    <td>{{ngo.city}}</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="ngo.isVerified ? 'Verified':'Pending'"
+                            [severity]="ngo.isVerified ? 'success':'warn'">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <p-button
+                            *ngIf="!ngo.isVerified"
+                            icon="pi pi-check"
+                            label="Verify"
+                            severity="success"
+                            (onClick)="verifyNgo(ngo.id)">
+                        </p-button>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>

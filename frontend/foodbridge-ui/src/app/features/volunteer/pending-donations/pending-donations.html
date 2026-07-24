@@ -1,0 +1,145 @@
+<p-toast></p-toast>
+
+<div class="page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>
+                
+                Volunteer Pending Donations
+            </h2>
+
+            <p>
+                Pick up and distribute food donations assigned to volunteers.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p-card>
+
+        <div class="toolbar">
+
+            <span class="p-input-icon-left">
+
+                <i class="pi pi-search"></i>
+
+                <input
+                    pInputText
+                    type="text"
+                    placeholder="Search Event...">
+
+            </span>
+
+        </div>
+
+        <p-table
+            [value]="donations"
+            [rows]="10"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+                    <th>Food Items</th>
+                    <th>Servings</th>
+                    <th>Weight</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th style="width:220px">Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-donation>
+
+                <tr>
+
+                    <td><strong>{{donation.eventName}}</strong></td>
+
+                    <td>{{donation.foodItems}}</td>
+
+                    <td>{{donation.estimatedServings}}</td>
+
+                    <td>{{donation.weight}} Kg</td>
+
+                    <td>{{donation.address}}</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="donation.status.replace('_',' ')"
+                            [severity]="severity(donation.status)">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            *ngIf="donation.status=='VOLUNTEER_PENDING'"
+                            pButton
+                            type="button"
+                            icon="pi pi-truck"
+                            label="Pickup"
+                            class="pickup-btn"
+                            (click)="pickup(donation.id)">
+                        </button>
+
+                        <button
+                            *ngIf="donation.status=='VOLUNTEER_PICKED_UP'"
+                            pButton
+                            type="button"
+                            icon="pi pi-check-circle"
+                            label="Distribute"
+                            class="deliver-btn"
+                            (click)="deliver(donation.id)">
+                        </button>
+
+                        <p-tag
+                            *ngIf="donation.status=='VOLUNTEER_COMPLETED'"
+                            value="Food Distributed"
+                            severity="success">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty">
+
+                            <i class="pi pi-inbox"></i>
+
+                            <h3>No Pending Donations</h3>
+
+                            <p>No volunteer tasks available.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </p-card>
+
+</div>

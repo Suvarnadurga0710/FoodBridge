@@ -1,0 +1,93 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>🍱 Donation Management</h1>
+
+            <p>
+                View and manage all food donations in FoodBridge.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <p-table
+            [value]="donations"
+            [rows]="8"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Event</th>
+
+                    <th>Food</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-d>
+
+                <tr>
+
+                    <td>{{d.id}}</td>
+
+                    <td>{{d.eventName}}</td>
+
+                    <td>{{d.foodItems}}</td>
+
+                    <td>{{d.weight}} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="d.status"
+                            severity="info">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <p-button
+
+                            icon="pi pi-trash"
+
+                            label="Delete"
+
+                            severity="danger"
+
+                            (onClick)="deleteDonation(d.id)">
+
+                        </p-button>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>

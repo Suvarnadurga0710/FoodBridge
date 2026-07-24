@@ -1,0 +1,372 @@
+<div class="dashboard">
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome, {{ aquaName }} 🐟
+            </h1>
+
+            <p>
+                Manage food donations received for aqua feed. Accept pickups,
+                monitor collection history, and help reduce food waste.
+            </p>
+
+            <div class="actions">
+
+                <p-button
+                    label="Refresh"
+                    icon="pi pi-refresh"
+                    styleClass="cyan-btn"
+                    (onClick)="loadDashboard()">
+                </p-button>
+
+                <p-button
+                    label="History"
+                    icon="pi pi-history"
+                    styleClass="cyan-outline-btn"
+                    (onClick)="history()">
+                </p-button>
+
+            </div>
+
+        </div>
+
+        <!-- ================= PROFILE ================= -->
+
+        <div class="profile-section">
+
+            <p-avatar
+                [label]="aquaName ? aquaName.charAt(0).toUpperCase() : 'A'"
+                size="xlarge"
+                shape="circle"
+                class="profile-avatar"
+                (click)="openProfile()">
+            </p-avatar>
+
+            <h3>{{ aquaName }}</h3>
+
+            <small>{{ aquaRole }}</small>
+
+        </div>
+
+    </div>
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="cards">
+
+        <div class="stat-card pending">
+
+            <div class="icon">
+                <i class="pi pi-clock"></i>
+            </div>
+
+            <h3>Pending Pickups</h3>
+
+            <h1>{{ stats.pending }}</h1>
+
+        </div>
+
+        <div class="stat-card picked">
+
+            <div class="icon">
+                <i class="pi pi-truck"></i>
+            </div>
+
+            <h3>Collected</h3>
+
+            <h1>{{ stats.pickedUp }}</h1>
+
+        </div>
+
+        <div class="stat-card history">
+
+            <div class="icon">
+                <i class="pi pi-history"></i>
+            </div>
+
+            <h3>History</h3>
+
+            <h1>{{ stats.history }}</h1>
+
+        </div>
+
+        <div class="stat-card total">
+
+            <div class="icon">
+                <i class="pi pi-chart-bar"></i>
+            </div>
+
+            <h3>Total</h3>
+
+            <h1>{{ stats.total }}</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ================= PENDING TABLE ================= -->
+
+    <div class="history-card">
+
+        <h2>
+            Pending Aqua Feed Donations
+        </h2>
+
+        <p-table
+            [value]="donations"
+            [rows]="5"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-d>
+
+                <tr>
+
+                    <td>{{ d.eventName }}</td>
+
+                    <td>{{ d.foodItems }}</td>
+
+                    <td>{{ d.weight }} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="d.status"
+                            severity="warn">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <p-button
+                            label="Accept Pickup"
+                            icon="pi pi-check"
+                            severity="success"
+                            (onClick)="aquaPickup(d.id)">
+                        </p-button>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty">
+
+                            <i
+                                class="pi pi-inbox"
+                                style="font-size:60px;color:#06b6d4">
+                            </i>
+
+                            <h3>No Pending Donations</h3>
+
+                            <p>
+                                New Aqua Feed donations will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>
+
+<!-- ================= PROFILE DIALOG ================= -->
+
+<p-dialog
+    [(visible)]="profileVisible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="true"
+    [showHeader]="false"
+    [style]="{width:'520px'}">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <p-avatar
+                [label]="aquaName ? aquaName.charAt(0).toUpperCase() : 'A'"
+                size="xlarge"
+                shape="circle">
+            </p-avatar>
+
+            <h2>{{ aquaName }}</h2>
+
+            <span class="role-badge">
+                {{ aquaRole }}
+            </span>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div class="detail-card">
+                <i class="pi pi-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <p>{{ aquaEmail }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-phone"></i>
+                <div>
+                    <small>Phone</small>
+                    <p>{{ aquaPhone || 'Not Available' }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-map-marker"></i>
+                <div>
+                    <small>Address</small>
+                    <p>{{ aquaAddress || 'Not Available' }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-map"></i>
+                <div>
+                    <small>City</small>
+                    <p>{{ aquaCity || 'Not Available' }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-home"></i>
+                <div>
+                    <small>Pincode</small>
+                    <p>{{ aquaPincode || 'Not Available' }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <p-button
+                label="Edit Profile"
+                icon="pi pi-pencil"
+                severity="info"
+                (onClick)="editProfile()">
+            </p-button>
+
+            <p-button
+                label="Logout"
+                icon="pi pi-sign-out"
+                severity="danger"
+                (onClick)="logout()">
+            </p-button>
+
+            <p-button
+                label="Close"
+                severity="secondary"
+                (onClick)="profileVisible=false">
+            </p-button>
+
+        </div>
+
+    </div>
+
+</p-dialog>
+
+<!-- ================= EDIT PROFILE ================= -->
+
+<p-dialog
+    [(visible)]="editVisible"
+    [modal]="true"
+    [style]="{width:'500px'}"
+    header="Edit Profile">
+
+    <div class="edit-profile">
+
+        <div class="field">
+            <label>Full Name</label>
+            <input pInputText [(ngModel)]="editUser.fullName">
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input pInputText [(ngModel)]="editUser.email">
+        </div>
+
+        <div class="field">
+            <label>Phone</label>
+            <input pInputText [(ngModel)]="editUser.phone">
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <input pInputText [(ngModel)]="editUser.address">
+        </div>
+
+        <div class="field">
+            <label>City</label>
+            <input pInputText [(ngModel)]="editUser.city">
+        </div>
+
+        <div class="field">
+            <label>Pincode</label>
+            <input pInputText [(ngModel)]="editUser.pincode">
+        </div>
+
+        <div class="dialog-buttons">
+
+            <p-button
+                label="Cancel"
+                severity="secondary"
+                (onClick)="editVisible=false">
+            </p-button>
+
+            <p-button
+                label="Save"
+                icon="pi pi-check"
+                styleClass="cyan-btn"
+                (onClick)="saveProfile()">
+            </p-button>
+
+        </div>
+
+    </div>
+
+</p-dialog>

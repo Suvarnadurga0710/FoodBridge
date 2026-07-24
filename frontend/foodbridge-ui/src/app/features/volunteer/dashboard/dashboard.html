@@ -1,0 +1,423 @@
+<div class="dashboard">
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome, {{ volunteerName }} 👋
+            </h1>
+
+            <p>
+                Thank you for helping distribute food to people in need.
+                Manage pending pickups, completed deliveries and view your history.
+            </p>
+
+            <div class="actions">
+
+                <p-button
+                    label="Pending Donations"
+                    icon="pi pi-list"
+                    styleClass="cyan-btn"
+                    (onClick)="pendingDonations()">
+                </p-button>
+
+                <p-button
+                    label="History"
+                    icon="pi pi-history"
+                    styleClass="cyan-outline-btn"
+                    (onClick)="history()">
+                </p-button>
+
+            </div>
+
+        </div>
+
+        <!-- ================= PROFILE ================= -->
+
+        <div class="profile-section">
+
+            <p-avatar
+                [label]="volunteerName ? volunteerName.charAt(0).toUpperCase() : 'V'"
+                size="xlarge"
+                shape="circle"
+                class="profile-avatar"
+                (click)="openProfile()">
+            </p-avatar>
+
+            <h3>{{ volunteerName }}</h3>
+
+            <small>{{ volunteerRole }}</small>
+
+        </div>
+
+    </div>
+
+    <!-- ================= DASHBOARD CARDS ================= -->
+
+    <div class="cards">
+
+        <div class="stat-card pending">
+
+            <div class="icon">
+                <i class="pi pi-clock"></i>
+            </div>
+
+            <h3>Pending Donations</h3>
+
+            <h1>{{ stats.pending }}</h1>
+
+        </div>
+
+        <div class="stat-card picked">
+
+            <div class="icon">
+                <i class="pi pi-truck"></i>
+            </div>
+
+            <h3>Picked Up</h3>
+
+            <h1>{{ stats.pickedUp }}</h1>
+
+        </div>
+
+        <div class="stat-card distributed">
+
+            <div class="icon">
+                <i class="pi pi-check-circle"></i>
+            </div>
+
+            <h3>Distributed</h3>
+
+            <h1>{{ stats.delivered }}</h1>
+
+        </div>
+
+        <div class="stat-card history">
+
+            <div class="icon">
+                <i class="pi pi-history"></i>
+            </div>
+
+            <h3>Total History</h3>
+
+            <h1>{{ historyData.length }}</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ================= RECENT HISTORY ================= -->
+
+    <div class="history-card">
+
+        <h2>
+            <i class="pi pi-history"></i>
+            Recent Distribution History
+        </h2>
+
+        <p-table
+            [value]="historyData"
+            [rows]="5"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Servings</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-donation>
+
+                <tr>
+
+                    <td>{{ donation.eventName }}</td>
+
+                    <td>{{ donation.foodItems }}</td>
+
+                    <td>{{ donation.estimatedServings }}</td>
+
+                    <td>{{ donation.weight }} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            value="Distributed"
+                            severity="success">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty">
+
+                            <h3>No Distribution History</h3>
+
+                            <p>Your completed deliveries will appear here.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>
+
+<!-- ================= PROFILE DIALOG ================= -->
+
+<p-dialog
+    [(visible)]="profileVisible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="true"
+    [showHeader]="false"
+    [style]="{width:'520px'}">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <p-avatar
+                [label]="volunteerName ? volunteerName.charAt(0).toUpperCase() : 'V'"
+                size="xlarge"
+                shape="circle">
+            </p-avatar>
+
+            <h2>{{ volunteerName }}</h2>
+
+            <span class="role-badge">
+                {{ volunteerRole }}
+            </span>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div class="detail-card">
+
+                <i class="pi pi-envelope"></i>
+
+                <div>
+
+                    <small>Email</small>
+
+                    <p>{{ volunteerEmail }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="pi pi-phone"></i>
+
+                <div>
+
+                    <small>Phone</small>
+
+                    <p>{{ volunteerPhone || 'Not Available' }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="pi pi-map-marker"></i>
+
+                <div>
+
+                    <small>Address</small>
+
+                    <p>{{ volunteerAddress || 'Not Available' }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="pi pi-map"></i>
+
+                <div>
+
+                    <small>City</small>
+
+                    <p>{{ volunteerCity || 'Not Available' }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="pi pi-home"></i>
+
+                <div>
+
+                    <small>Pincode</small>
+
+                    <p>{{ volunteerPincode || 'Not Available' }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <div class="profile-buttons">
+
+    <p-button
+        label="Edit Profile"
+        icon="pi pi-pencil"
+        severity="info"
+        (onClick)="editProfile()">
+    </p-button>
+
+    <p-button
+        label="Logout"
+        icon="pi pi-sign-out"
+        severity="danger"
+        (onClick)="logout()">
+    </p-button>
+
+    <p-button
+        label="Close"
+        severity="secondary"
+        (onClick)="profileVisible=false">
+    </p-button>
+
+</div>
+
+        </div>
+
+    </div>
+
+</p-dialog>
+
+<!-- ================= EDIT PROFILE ================= -->
+
+<p-dialog
+    [(visible)]="editVisible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    header="Edit Profile"
+    [style]="{width:'520px'}">
+
+    <div class="edit-profile">
+
+        <div class="field">
+
+            <label>Full Name</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.fullName">
+
+        </div>
+
+        <div class="field">
+
+            <label>Email</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.email">
+
+        </div>
+
+        <div class="field">
+
+            <label>Phone</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.phone">
+
+        </div>
+
+        <div class="field">
+
+            <label>Address</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.address">
+
+        </div>
+
+        <div class="field">
+
+            <label>City</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.city">
+
+        </div>
+
+        <div class="field">
+
+            <label>Pincode</label>
+
+            <input
+                pInputText
+                [(ngModel)]="editUser.pincode">
+
+        </div>
+
+        <div class="dialog-buttons">
+
+            <p-button
+                label="Cancel"
+                severity="secondary"
+                (onClick)="editVisible=false">
+            </p-button>
+
+            <p-button
+                label="Save Changes"
+                icon="pi pi-check"
+                styleClass="cyan-btn"
+                (onClick)="saveProfile()">
+            </p-button>
+
+        </div>
+
+    </div>
+
+</p-dialog>

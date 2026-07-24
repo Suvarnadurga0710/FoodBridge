@@ -1,0 +1,218 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ================= PAGE ================= */
+
+.login-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+        url('/images/login.png');
+
+    background-size:90%;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-color:#eef7ef;
+
+}
+/* Hide left panel */
+.left-panel{
+    display:none;
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.right-panel{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ================= CARD ================= */
+
+::ng-deep .login-card{
+
+    width:430px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+    padding:35px;
+
+}
+
+/* ================= LOGO ================= */
+
+.logo{
+
+    width:90px;
+
+    display:block;
+
+    margin:0 auto 15px;
+
+}
+
+/* ================= TEXT ================= */
+
+.login-card h2{
+
+    text-align:center;
+
+    color:#2E7D32;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+
+    font-size:16px;
+
+}
+
+/* ================= FORM ================= */
+
+.field{
+
+    margin-bottom:20px;
+
+}
+
+.field label{
+
+    display:block;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:#37474F;
+
+}
+
+::ng-deep .p-inputtext{
+
+    width:100%;
+
+    border-radius:10px;
+
+}
+
+::ng-deep .p-password{
+
+    width:100%;
+
+}
+
+::ng-deep .p-password input{
+
+    width:100%;
+
+    border-radius:10px;
+
+}
+
+/* ================= BUTTON ================= */
+
+.login-button{
+
+    width:100%;
+
+    background:#2E7D32 !important;
+
+    border:none !important;
+
+    border-radius:10px !important;
+
+    font-size:18px;
+
+    padding:14px;
+
+}
+
+.login-button:hover{
+
+    background:#1B5E20 !important;
+
+}
+
+/* ================= REGISTER ================= */
+
+.register{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#555;
+
+}
+
+.register a{
+
+    color:#2E7D32;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.register a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .login-page{
+
+        padding:20px;
+
+    }
+
+    ::ng-deep .login-card{
+
+        width:100%;
+
+    }
+
+}

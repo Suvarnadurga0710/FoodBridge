@@ -1,0 +1,117 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <!-- HERO -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>
+                Compost Collection History 🌿
+            </h1>
+
+            <p>
+                View all food waste collected by the Compost Center and successfully processed into eco-friendly compost.
+            </p>
+
+        </div>
+
+        <div class="profile-section">
+
+            <div class="profile-avatar">
+                🌱
+            </div>
+
+            <h3>Compost Center</h3>
+
+            <small>Completed Collections</small>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORY TABLE -->
+
+    <div class="table-card">
+
+        <h2>
+            Completed Compost Pickups
+        </h2>
+
+        <p-table
+            [value]="donations"
+            [rows]="5"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Food Items</th>
+
+                    <th>Weight</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-d>
+
+                <tr>
+
+                    <td>{{ d.eventName }}</td>
+
+                    <td>{{ d.foodItems }}</td>
+
+                    <td>{{ d.weight }} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            value="COMPOST_PICKED_UP"
+                            severity="success">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="4">
+
+                        <div class="empty">
+
+                            <i class="pi pi-leaf"></i>
+
+                            <h3>No Compost History</h3>
+
+                            <p>
+                                Completed compost collections will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>

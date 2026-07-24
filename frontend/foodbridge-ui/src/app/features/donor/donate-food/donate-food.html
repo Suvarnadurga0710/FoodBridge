@@ -1,0 +1,269 @@
+<p-toast></p-toast>
+
+<div class="donate-page">
+
+    <div class="left">
+
+        <p-card>
+
+            <ng-template pTemplate="header">
+
+                <div class="header">
+
+                    <h2>Donate Food</h2>
+
+                    <p>Donate surplus food to help people in need.</p>
+
+                </div>
+
+            </ng-template>
+
+            <form #donationForm="ngForm" (ngSubmit)="donateFood()">
+
+                <!-- Event -->
+
+                <div class="field">
+
+                    <label>Event Name</label>
+
+                    <input
+                        pInputText
+                        name="eventName"
+                        [(ngModel)]="donation.eventName"
+                        placeholder="Wedding Reception"
+                        required>
+
+                </div>
+
+                <hr>
+
+                <h3>Food Items</h3>
+
+                <div
+                    class="food-item"
+                    *ngFor="let item of donation.foodItems; let i=index">
+
+                    <input
+                        pInputText
+                        [(ngModel)]="item.foodName"
+                        [name]="'foodName'+i"
+                        placeholder="Food Name"
+                        required>
+
+                    <p-inputNumber
+                        [(ngModel)]="item.quantity"
+                        [name]="'quantity'+i"
+                        placeholder="Quantity"
+                        [min]="1">
+                    </p-inputNumber>
+
+                   <p-select
+    [options]="units"
+    optionLabel="label"
+    optionValue="value"
+    [(ngModel)]="item.unit"
+    [name]="'unit'+i"
+    placeholder="Select Unit">
+</p-select>
+
+                    <button
+
+                        pButton
+
+                        type="button"
+
+                        icon="pi pi-trash"
+
+                        severity="danger"
+
+                        (click)="removeFoodItem(i)">
+
+                    </button>
+
+                </div>
+
+                <button
+
+                    pButton
+
+                    type="button"
+
+                    icon="pi pi-plus"
+
+                    label="Add Food Item"
+
+                    severity="success"
+
+                    (click)="addFoodItem()">
+
+                </button>
+
+                <hr>
+
+                <div class="grid">
+
+                    <div class="field">
+
+                        <label>Estimated Servings</label>
+
+                        <p-inputNumber
+
+                            [(ngModel)]="donation.estimatedServings"
+
+                            name="estimatedServings"
+
+                            [min]="1">
+
+                        </p-inputNumber>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label>Weight (Kg)</label>
+
+                        <p-inputNumber
+
+                            [(ngModel)]="donation.weight"
+
+                            name="weight"
+
+                            [min]="1">
+
+                        </p-inputNumber>
+
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Pickup Address</label>
+
+                    <textarea
+
+                        pInputTextarea
+
+                        rows="4"
+
+                        [(ngModel)]="donation.address"
+
+                        name="address">
+
+                    </textarea>
+
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+
+                        <label>Contact Number</label>
+
+                        <input
+
+                            pInputText
+
+                            [(ngModel)]="donation.contactNumber"
+
+                            name="contactNumber">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label>Image URL</label>
+
+                        <input
+
+                            pInputText
+
+                            [(ngModel)]="donation.imageUrl"
+
+                            name="imageUrl">
+
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Expiry Time</label>
+
+                    <p-datepicker
+
+                        [(ngModel)]="expiryDate"
+
+                        name="expiryDate"
+
+                        [showTime]="true"
+
+                        hourFormat="24">
+
+                    </p-datepicker>
+
+                </div>
+
+                <div class="workflow-box">
+
+                    <h4>Donation Workflow</h4>
+
+                    <ul>
+
+                        <li>Food becomes <b>AVAILABLE</b></li>
+
+                        <li>NGOs have <b>15 Minutes</b> to reserve</li>
+
+                        <li>If NGO accepts → Reserved → NGO Pickup</li>
+
+                        <li>If no NGO accepts → NSS Volunteer Pickup</li>
+
+                        <li>Food Delivered</li>
+
+                        <li>Remaining food → Aqua Feed / Compost</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button
+
+                        pButton
+
+                        type="submit"
+
+                        label="Submit Donation"
+
+                        icon="pi pi-check"
+
+                        severity="success">
+
+                    </button>
+
+                    <button
+
+                        pButton
+
+                        type="button"
+
+                        label="Reset"
+
+                        icon="pi pi-refresh"
+
+                        severity="secondary"
+
+                        (click)="reset()">
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </p-card>
+
+    </div>
+
+</div>

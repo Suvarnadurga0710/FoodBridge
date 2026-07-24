@@ -1,0 +1,213 @@
+.container{
+    padding:30px;
+    background:#fffaf5;
+    min-height:100vh;
+}
+
+/* CARD */
+
+:host ::ng-deep .p-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+/* HEADER */
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:35px;
+
+    background:linear-gradient(135deg,#f97316,#ea580c);
+
+    color:white;
+}
+
+.header h2{
+
+    margin:0;
+    font-size:30px;
+    font-weight:700;
+}
+
+.header h2 i{
+
+    margin-right:10px;
+}
+
+.header p{
+
+    margin-top:10px;
+    opacity:.95;
+}
+
+/* SEARCH */
+
+.search-box{
+
+    width:300px;
+}
+
+.search-box input{
+
+    width:100%;
+    border-radius:30px;
+    padding-left:40px;
+}
+
+/* TABLE */
+
+:host ::ng-deep .p-datatable{
+
+    border-radius:0 0 20px 20px;
+}
+
+:host ::ng-deep .p-datatable thead th{
+
+    background:#fff7ed;
+    color:#9a3412;
+
+    padding:18px;
+
+    font-weight:700;
+}
+
+:host ::ng-deep .p-datatable tbody td{
+
+    padding:18px;
+}
+
+:host ::ng-deep .p-datatable tbody tr{
+
+    transition:.25s;
+}
+
+:host ::ng-deep .p-datatable tbody tr:hover{
+
+    background:#fff7ed;
+}
+
+/* BUTTONS */
+
+.pickup-btn{
+
+    background:#f97316 !important;
+    border:none !important;
+    color:white !important;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.pickup-btn:hover{
+
+    background:#ea580c !important;
+}
+
+.complete-btn{
+
+    background:#16a34a !important;
+    border:none !important;
+    color:white !important;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.complete-btn:hover{
+
+    background:#15803d !important;
+}
+
+/* TAGS */
+
+:host ::ng-deep .p-tag{
+
+    font-weight:600;
+    border-radius:20px;
+}
+
+/* EMPTY */
+
+.empty{
+
+    text-align:center;
+    padding:60px;
+}
+
+.empty i{
+
+    font-size:60px;
+    color:#f97316;
+}
+
+.empty h3{
+
+    margin-top:20px;
+    color:#ea580c;
+}
+
+.empty p{
+
+    color:#777;
+}
+
+/* PAGINATOR */
+
+:host ::ng-deep .p-paginator{
+
+    border:none;
+    padding:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+.header{
+
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+}
+
+.search-box{
+
+    width:100%;
+}
+
+}
+
+@media(max-width:768px){
+
+.container{
+
+    padding:15px;
+}
+
+.header{
+
+    padding:25px;
+}
+
+.header h2{
+
+    font-size:24px;
+}
+
+.pickup-btn,
+.complete-btn{
+
+    width:100%;
+}
+
+:host ::ng-deep .p-datatable td,
+:host ::ng-deep .p-datatable th{
+
+    white-space:nowrap;
+}
+
+}

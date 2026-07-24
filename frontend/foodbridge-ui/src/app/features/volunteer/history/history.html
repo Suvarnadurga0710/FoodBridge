@@ -1,0 +1,113 @@
+<p-toast></p-toast>
+
+<div class="page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>
+                
+                Volunteer Distribution History
+            </h2>
+
+            <p>
+                View all food donations successfully distributed by volunteers.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p-card>
+
+        <div class="toolbar">
+
+            <span class="p-input-icon-left">
+
+                <i class="pi pi-search"></i>
+
+                <input
+                    pInputText
+                    type="text"
+                    placeholder="Search Event...">
+
+            </span>
+
+        </div>
+
+        <p-table
+            [value]="donations"
+            [rows]="10"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+                    <th>Food Items</th>
+                    <th>Servings</th>
+                    <th>Weight</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-donation>
+
+                <tr>
+
+                    <td>
+                        <strong>{{donation.eventName}}</strong>
+                    </td>
+
+                    <td>{{donation.foodItems}}</td>
+
+                    <td>{{donation.estimatedServings}}</td>
+
+                    <td>{{donation.weight}} Kg</td>
+
+                    <td>
+
+                        <p-tag
+                            value="Food Distributed"
+                            severity="success">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div class="empty">
+
+                            <i class="pi pi-history"></i>
+
+                            <h3>No Distribution History</h3>
+
+                            <p>Your completed deliveries will appear here.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </p-card>
+
+</div>

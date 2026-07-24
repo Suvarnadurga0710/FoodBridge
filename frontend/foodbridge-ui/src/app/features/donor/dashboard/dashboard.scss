@@ -1,0 +1,548 @@
+*{
+    box-sizing:border-box;
+}
+
+.dashboard{
+
+    padding:35px;
+
+    background:#F5FAF6;
+
+    min-height:100vh;
+
+}
+
+/* ================= HERO ================= */
+
+.hero-banner{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#1B5E20,#43A047);
+
+    color:white;
+
+    border-radius:25px;
+
+    padding:40px 50px;
+
+    margin-bottom:35px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.hero-content{
+
+    width:60%;
+
+}
+
+.hero-content h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.hero-content p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+.hero-image img{
+
+    width:320px;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* ================= BUTTONS ================= */
+
+.actions{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+:host ::ng-deep .actions .p-button{
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    font-weight:600;
+
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:22px;
+
+    margin-bottom:35px;
+
+}
+
+.stat-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    color:white;
+
+    padding:28px;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 30px rgba(46,125,50,.18);
+
+    transition:.35s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(46,125,50,.25);
+
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    top:-70px;
+
+    right:-70px;
+
+}
+
+.icon{
+
+    font-size:36px;
+
+    margin-bottom:15px;
+
+}
+
+.stat-card h3{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.stat-card h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+/* Green Shades */
+
+.total{
+
+    background:linear-gradient(135deg,#1B5E20,#2E7D32);
+
+}
+
+.available{
+
+    background:linear-gradient(135deg,#2E7D32,#388E3C);
+
+}
+
+.reserved{
+
+    background:linear-gradient(135deg,#388E3C,#43A047);
+
+}
+
+.pickup{
+
+    background:linear-gradient(135deg,#43A047,#4CAF50);
+
+}
+
+.completed{
+
+    background:linear-gradient(135deg,#4CAF50,#66BB6A);
+
+}
+
+.aqua{
+
+    background:linear-gradient(135deg,#66BB6A,#81C784);
+
+}
+
+.compost{
+
+    background:linear-gradient(135deg,#81C784,#A5D6A7);
+
+}
+
+/* ================= TABLE ================= */
+
+.table-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.table-card h2{
+
+    color:#1B5E20;
+
+    margin-bottom:25px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+:host ::ng-deep .p-datatable{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+:host ::ng-deep .p-datatable thead th{
+
+    background:#E8F5E9;
+
+    color:#1B5E20;
+
+    font-weight:700;
+
+    text-align:center;
+
+}
+
+:host ::ng-deep .p-datatable tbody td{
+
+    text-align:center;
+
+}
+
+:host ::ng-deep .p-datatable tbody tr:hover{
+
+    background:#F1F8E9;
+
+}
+
+:host ::ng-deep .p-tag{
+
+    border-radius:25px;
+
+    padding:5px 12px;
+
+    font-weight:600;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:992px){
+
+.hero-banner{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.hero-content{
+
+    width:100%;
+
+}
+
+.hero-image img{
+
+    width:220px;
+
+    margin-top:20px;
+
+}
+
+.cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.actions{
+
+    justify-content:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.dashboard{
+
+    padding:20px;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr;
+
+}
+
+.actions{
+
+    flex-direction:column;
+
+}
+
+.hero-content h1{
+
+    font-size:32px;
+
+}
+
+.hero-content p{
+
+    font-size:16px;
+
+}
+
+.hero-image img{
+
+    width:180px;
+
+}
+
+}
+.profile-card{
+
+    text-align:center;
+
+}
+
+.profile-header{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+}
+
+.profile-avatar{
+
+    background:white !important;
+
+    color:#2E7D32 !important;
+
+    font-size:32px;
+
+    margin-bottom:15px;
+
+}
+
+.profile-header h2{
+
+    margin:10px 0 5px;
+
+}
+
+.role-badge{
+
+    display:inline-block;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    padding:6px 18px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.profile-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.detail-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:#F7F9FC;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    text-align:left;
+
+}
+
+.detail-card i{
+
+    font-size:22px;
+
+    color:#2E7D32;
+
+    width:30px;
+
+}
+
+.detail-card small{
+
+    color:#777;
+
+    display:block;
+
+}
+
+.detail-card p{
+
+    margin:2px 0 0;
+
+    font-weight:600;
+
+    color:#333;
+
+}
+
+.profile-buttons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+}
+/* ================= EDIT PROFILE ================= */
+
+.field{
+
+    margin-bottom:18px;
+
+}
+
+.field label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#2E7D32;
+
+}
+
+:host ::ng-deep .p-inputtext{
+
+    width:100%;
+
+    border-radius:10px;
+
+}
+
+:host ::ng-deep .p-dialog{
+
+    border-radius:18px;
+
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header{
+
+    background:#2E7D32;
+
+    color:white;
+
+
+}

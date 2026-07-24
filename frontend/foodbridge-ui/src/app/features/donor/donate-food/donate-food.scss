@@ -1,0 +1,244 @@
+/* ===========================
+   Donate Food Page
+=========================== */
+
+:host {
+  display: block;
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.donate-page {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.p-card {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border: none;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.header {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+  padding: 24px 30px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.header p {
+  margin-top: 8px;
+  opacity: 0.95;
+}
+
+/* ===========================
+   Form
+=========================== */
+
+form {
+  padding: 30px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.field label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* ===========================
+   Food Items
+=========================== */
+
+.food-item {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.food-item button {
+  width: 42px;
+  height: 42px;
+}
+
+/* ===========================
+   Workflow Box
+=========================== */
+
+.workflow-box {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border-left: 6px solid #16a34a;
+}
+
+.workflow-box h4 {
+  margin: 0 0 15px;
+  color: #15803d;
+}
+
+.workflow-box ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.workflow-box li {
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.buttons button {
+  min-width: 170px;
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+:host ::ng-deep input,
+:host ::ng-deep textarea,
+:host ::ng-deep .p-inputnumber,
+:host ::ng-deep .p-dropdown,
+:host ::ng-deep .p-datepicker {
+  width: 100%;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep textarea {
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-dropdown {
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-inputnumber-input {
+  width: 100%;
+}
+
+:host ::ng-deep .p-datepicker {
+  width: 100%;
+}
+
+/* ===========================
+   Divider
+=========================== */
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 25px 0;
+}
+
+/* ===========================
+   Hover Effects
+=========================== */
+
+:host ::ng-deep .p-button {
+  transition: all .3s ease;
+}
+
+:host ::ng-deep .p-button:hover {
+  transform: translateY(-2px);
+}
+
+.food-item:hover {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media screen and (max-width: 992px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-item {
+    grid-template-columns: 1fr;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons button {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 576px) {
+
+  :host {
+    padding: 15px;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .workflow-box {
+    font-size: 14px;
+  }
+}
+.workflow-box{
+    margin-top:25px;
+    padding:18px;
+    background:#f0fdf4;
+    border-left:5px solid #22c55e;
+    border-radius:12px;
+    position:relative;
+    z-index:1;
+}
+
+:host ::ng-deep .p-datepicker-panel{
+    z-index:99999 !important;
+}

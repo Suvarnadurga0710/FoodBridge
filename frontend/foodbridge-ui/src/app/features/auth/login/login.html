@@ -1,0 +1,73 @@
+<div class="login-page">
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+
+        <p-card class="login-card">
+
+            <img src="images/logo.png" class="logo" alt="FoodBridge">
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+                Login to continue to FoodBridge
+            </p>
+
+            <form (ngSubmit)="login()">
+
+                <div class="field">
+
+                    <label>Email Address</label>
+
+                    <input
+                        pInputText
+                        type="email"
+                        [(ngModel)]="email"
+                        name="email"
+                        class="w-full"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="field">
+
+                    <label> Password</label>
+
+                    <p-password
+                        [(ngModel)]="password"
+                        name="password"
+                        [feedback]="false"
+                        [toggleMask]="true"
+                        styleClass="w-full"
+                        placeholder="Enter password">
+                    </p-password>
+
+                </div>
+
+                <button
+                    pButton
+                    type="submit"
+                    class="login-button w-full">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="register">
+
+                Don't have an account?
+
+                <a routerLink="/register">
+                    Register Now
+                </a>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>

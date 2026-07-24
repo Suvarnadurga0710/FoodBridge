@@ -1,0 +1,370 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.register-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    background:linear-gradient(135deg,#F1F8E9,#E8F5E9);
+
+}
+
+/* ================= LEFT PANEL ================= */
+
+.left-panel{
+
+    width:42%;
+
+    background:linear-gradient(135deg,#1B5E20,#43A047);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:50px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.left-panel::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    top:-100px;
+
+    right:-100px;
+
+}
+
+.left-panel::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.06);
+
+    bottom:-80px;
+
+    left:-80px;
+
+}
+
+.overlay{
+
+    position:relative;
+
+    z-index:10;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+.logo{
+
+    width:120px;
+
+    margin-bottom:20px;
+
+}
+
+.register-image{
+
+    width:340px;
+
+    margin-top:35px;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+.overlay h1{
+
+    font-size:42px;
+
+    margin-bottom:18px;
+
+    font-weight:700;
+
+}
+
+.overlay p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    opacity:.95;
+
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.right-panel{
+
+    width:58%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+/* ================= CARD ================= */
+
+::ng-deep .p-card{
+
+    width:560px;
+
+    border-radius:24px;
+
+    border:none;
+
+    padding:30px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:#2E7D32;
+
+    font-size:34px;
+
+    margin-bottom:8px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-bottom:30px;
+
+}
+
+/* ================= FORM ================= */
+
+.field{
+
+    margin-bottom:18px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#37474F;
+
+}
+
+.row{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+.half{
+
+    flex:1;
+
+}
+
+.w-full{
+
+    width:100%;
+
+}
+
+/* ================= INPUTS ================= */
+
+::ng-deep input{
+
+    border-radius:12px !important;
+
+}
+
+::ng-deep .p-inputtext{
+
+    padding:12px;
+
+}
+
+::ng-deep .p-password input{
+
+    width:100%;
+
+    border-radius:12px;
+
+}
+
+::ng-deep .p-select{
+
+    width:100%;
+
+}
+
+::ng-deep .p-select-label{
+
+    padding:12px;
+
+}
+
+/* ================= BUTTON ================= */
+
+::ng-deep .register-button{
+
+    width:100%;
+
+    margin-top:10px;
+
+    border:none !important;
+
+    border-radius:12px !important;
+
+    background:linear-gradient(135deg,#43A047,#2E7D32) !important;
+
+    font-size:18px;
+
+    padding:14px;
+
+    transition:.3s;
+
+}
+
+::ng-deep .register-button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(46,125,50,.35);
+
+}
+
+/* ================= LOGIN LINK ================= */
+
+.login-link{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    font-size:15px;
+
+}
+
+.login-link a{
+
+    color:#2E7D32;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+}
+
+.login-link a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ================= FLOAT ANIMATION ================= */
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:992px){
+
+    .left-panel{
+
+        display:none;
+
+    }
+
+    .right-panel{
+
+        width:100%;
+
+        padding:20px;
+
+    }
+
+    ::ng-deep .p-card{
+
+        width:100%;
+
+    }
+
+    .row{
+
+        flex-direction:column;
+
+    }
+
+}

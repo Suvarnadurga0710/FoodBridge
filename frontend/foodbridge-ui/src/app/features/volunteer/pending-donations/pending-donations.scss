@@ -1,0 +1,157 @@
+.container{
+    padding:30px;
+    background:#f4fcfd;
+    min-height:100vh;
+}
+
+/* Card */
+
+:host ::ng-deep .p-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+/* Header */
+
+:host ::ng-deep .p-card .p-card-header{
+    background:linear-gradient(135deg,#06b6d4,#0891b2);
+    color:#fff;
+    padding:25px 30px;
+}
+
+h2{
+    margin:0;
+    color:#0891b2;
+    font-size:30px;
+    font-weight:700;
+}
+
+/* Search */
+
+.toolbar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:20px;
+}
+
+.toolbar input{
+    width:280px;
+    border-radius:30px;
+    padding-left:40px;
+}
+
+/* Table */
+
+:host ::ng-deep .p-datatable{
+    border-radius:0 0 20px 20px;
+}
+
+:host ::ng-deep .p-datatable thead th{
+    background:#ecfeff;
+    color:#0f766e;
+    padding:18px;
+    font-weight:700;
+}
+
+:host ::ng-deep .p-datatable tbody td{
+    padding:18px;
+}
+
+:host ::ng-deep .p-datatable tbody tr{
+    transition:.25s;
+}
+
+:host ::ng-deep .p-datatable tbody tr:hover{
+    background:#f0fdff;
+}
+
+/* Buttons */
+
+.pickup-btn{
+    background:#06b6d4 !important;
+    border:none !important;
+    color:#fff !important;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.pickup-btn:hover{
+    background:#0891b2 !important;
+}
+
+.deliver-btn{
+    background:#14b8a6 !important;
+    border:none !important;
+    color:#fff !important;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.deliver-btn:hover{
+    background:#0f766e !important;
+}
+
+/* Tags */
+
+:host ::ng-deep .p-tag{
+    border-radius:20px;
+    font-weight:600;
+}
+
+/* Empty */
+
+.empty{
+    text-align:center;
+    padding:60px;
+}
+
+.empty i{
+    font-size:60px;
+    color:#06b6d4;
+}
+
+.empty h3{
+    margin-top:20px;
+    color:#0891b2;
+}
+
+.empty p{
+    color:#777;
+}
+
+/* Paginator */
+
+:host ::ng-deep .p-paginator{
+    border:none;
+    padding:18px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.container{
+    padding:15px;
+}
+
+.toolbar{
+    justify-content:center;
+}
+
+.toolbar input{
+    width:100%;
+}
+
+.pickup-btn,
+.deliver-btn{
+    width:100%;
+}
+
+:host ::ng-deep .p-datatable td,
+:host ::ng-deep .p-datatable th{
+    white-space:nowrap;
+}
+
+}

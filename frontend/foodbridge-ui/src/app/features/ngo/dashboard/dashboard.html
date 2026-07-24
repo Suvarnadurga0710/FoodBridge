@@ -1,0 +1,359 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>Welcome, {{ ngoName }} 👋</h1>
+
+            <p>
+                Thank you for helping rescue surplus food and deliver it to people in need.
+                Every reservation you make helps reduce food waste.
+            </p>
+
+            <div class="actions">
+
+                <p-button
+                    label="Available Donations"
+                    icon="pi pi-box"
+                    styleClass="orange-btn"
+                    (onClick)="availableDonations()">
+                </p-button>
+
+                <p-button
+                    label="My Reservations"
+                    icon="pi pi-list"
+                    styleClass="orange-outline-btn"
+                    (onClick)="myDonations()">
+                </p-button>
+
+            </div>
+
+        </div>
+
+        <!-- ================= PROFILE ================= -->
+
+        <div class="profile-section">
+
+            <p-avatar
+                [label]="fullName ? fullName.charAt(0).toUpperCase() : 'N'"
+                shape="circle"
+                size="xlarge"
+                class="profile-avatar"
+                (click)="menu.toggle($event)">
+            </p-avatar>
+
+            <h3>{{ fullName }}</h3>
+
+            <small>{{ role }}</small>
+
+            <p-menu
+                #menu
+                [popup]="true"
+                [model]="menuItems">
+            </p-menu>
+
+        </div>
+
+    </div>
+
+    <!-- ================= DASHBOARD CARDS ================= -->
+
+    <div class="cards">
+
+        <div class="stat-card available">
+
+            <div class="icon">📦</div>
+
+            <h3>Available</h3>
+
+            <h1>{{ availableCount }}</h1>
+
+        </div>
+
+        <div class="stat-card reserved">
+
+            <div class="icon">🤝</div>
+
+            <h3>Reserved</h3>
+
+            <h1>{{ reservedCount }}</h1>
+
+        </div>
+
+        <div class="stat-card pickup">
+
+            <div class="icon">🚚</div>
+
+            <h3>Picked Up</h3>
+
+            <h1>{{ pickedUpCount }}</h1>
+
+        </div>
+
+        <div class="stat-card completed">
+
+            <div class="icon">✅</div>
+
+            <h3>Completed</h3>
+
+            <h1>{{ completedCount }}</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ================= RECENT ACQUIRED DONATIONS ================= -->
+
+    <div class="table-card">
+
+        <h2>Recent Acquired Donations</h2>
+
+        <p-table
+            [value]="acquiredDonations"
+            [rows]="5"
+            [paginator]="true"
+            [rowsPerPageOptions]="[5,10,20]"
+            responsiveLayout="scroll">
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Event</th>
+
+                    <th>Donor</th>
+
+                    <th>Food Items</th>
+
+                    <th>Servings</th>
+
+                    <th>Date</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template
+                pTemplate="body"
+                let-donation>
+
+                <tr>
+
+                    <td>{{ donation.eventName }}</td>
+
+                    <td>{{ donation.donorName }}</td>
+
+                    <td>{{ donation.foodItems }}</td>
+
+                    <td>{{ donation.estimatedServings }}</td>
+
+                    <td>{{ donation.createdAt | date:'dd-MM-yyyy' }}</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="donation.status"
+                            [severity]="getSeverity(donation.status)">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="6" style="text-align:center;padding:45px">
+
+                        <h3>📦 No Reservations Yet</h3>
+
+                        <p>Reserve a donation to see it here.</p>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </div>
+
+</div>
+
+<!-- ================= PROFILE DIALOG ================= -->
+
+<p-dialog
+    [(visible)]="profileVisible"
+    [modal]="true"
+    [showHeader]="false"
+    [style]="{width:'500px'}"
+    [draggable]="false"
+    [resizable]="false">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <p-avatar
+                [label]="fullName ? fullName.charAt(0).toUpperCase() : 'N'"
+                size="xlarge"
+                shape="circle">
+            </p-avatar>
+
+            <h2>{{ fullName }}</h2>
+
+            <span class="role-badge">
+                NGO
+            </span>
+
+        </div>
+
+        <div class="profile-details">
+
+            <div class="detail-card">
+                <i class="pi pi-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <p>{{ email }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-phone"></i>
+                <div>
+                    <small>Phone</small>
+                    <p>{{ phoneNumber }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-building"></i>
+                <div>
+                    <small>Organization</small>
+                    <p>{{ organizationName }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-map-marker"></i>
+                <div>
+                    <small>Address</small>
+                    <p>{{ address }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-map"></i>
+                <div>
+                    <small>City</small>
+                    <p>{{ city }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <i class="pi pi-home"></i>
+                <div>
+                    <small>Pincode</small>
+                    <p>{{ pincode }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <p-button
+                label="Edit Profile"
+                icon="pi pi-pencil"
+                styleClass="orange-btn"
+                (onClick)="editProfile()">
+            </p-button>
+
+            <p-button
+                label="Logout"
+                icon="pi pi-sign-out"
+                styleClass="logout-btn"
+                (onClick)="logout()">
+            </p-button>
+
+        </div>
+
+    </div>
+
+</p-dialog>
+
+<!-- ================= EDIT PROFILE ================= -->
+
+<p-dialog
+    [(visible)]="editVisible"
+    [modal]="true"
+    [showHeader]="false"
+    [style]="{width:'520px'}"
+    [draggable]="false"
+    [resizable]="false">
+
+    <div class="edit-profile">
+
+        <h2>Edit Profile</h2>
+
+        <div class="field">
+            <label>Full Name</label>
+            <input pInputText [(ngModel)]="editUser.fullName">
+        </div>
+
+        <div class="field">
+            <label>Phone Number</label>
+            <input pInputText [(ngModel)]="editUser.phoneNumber">
+        </div>
+
+        <div class="field">
+            <label>Organization Name</label>
+            <input pInputText [(ngModel)]="editUser.organizationName">
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <input pInputText [(ngModel)]="editUser.address">
+        </div>
+
+        <div class="field">
+            <label>City</label>
+            <input pInputText [(ngModel)]="editUser.city">
+        </div>
+
+        <div class="field">
+            <label>Pincode</label>
+            <input pInputText [(ngModel)]="editUser.pincode">
+        </div>
+
+        <div class="dialog-buttons">
+
+            <p-button
+                label="Cancel"
+                styleClass="cancel-btn"
+                (onClick)="editVisible=false">
+            </p-button>
+
+            <p-button
+                label="Save Changes"
+                icon="pi pi-check"
+                styleClass="orange-btn"
+                (onClick)="saveProfile()">
+            </p-button>
+
+        </div>
+
+    </div>
+
+</p-dialog>

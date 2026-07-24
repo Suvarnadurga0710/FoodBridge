@@ -1,0 +1,235 @@
+<div class="register-page">
+
+    <!-- Left Side -->
+    <div class="left-panel">
+
+        <div class="overlay">
+
+            <img src="images/logo.png" class="logo" alt="FoodBridge">
+
+            <h1>Join FoodBridge</h1>
+
+            <p>
+                Connect Food Donors, NGOs, Volunteers,
+                Aqua Feed Centers and Compost Centers
+                through one smart platform.
+            </p>
+
+           
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-panel">
+
+        <p-card class="register-card">
+
+            <h2>Create Your Account</h2>
+
+            <p class="subtitle">
+
+                Fill in your details to start using FoodBridge
+
+            </p>
+
+            <form
+                #registerForm="ngForm"
+                (ngSubmit)="register()">
+
+                <!-- Full Name -->
+
+                <div class="field">
+
+                    <label>Full Name</label>
+
+                    <input
+                        pInputText
+                        class="w-full"
+                        name="fullName"
+                        [(ngModel)]="user.fullName"
+                        placeholder="Enter full name"
+                        required>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="field">
+
+                    <label> Email Address</label>
+
+                    <input
+                        pInputText
+                        class="w-full"
+                        type="email"
+                        name="email"
+                        [(ngModel)]="user.email"
+                        placeholder="Enter email"
+                        required>
+
+                </div>
+
+                <!-- Phone -->
+
+                <div class="field">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        pInputText
+                        class="w-full"
+                        name="phoneNumber"
+                        [(ngModel)]="user.phoneNumber"
+                        placeholder="Enter mobile number"
+                        required>
+
+                </div>
+
+                <!-- Role -->
+
+                <div class="field">
+
+                    <label> Select Role</label>
+
+                    <p-select
+                        [options]="roles"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Choose Role"
+                        name="role"
+                        [(ngModel)]="user.role"
+                        styleClass="w-full">
+
+                    </p-select>
+
+                </div>
+
+                <!-- Organization -->
+
+                <div class="field">
+
+                    <label>Organization Name</label>
+
+                    <input
+                        pInputText
+                        class="w-full"
+                        name="organizationName"
+                        [(ngModel)]="user.organizationName"
+                        placeholder="Optional">
+
+                </div>
+
+                <!-- Address -->
+
+                <div class="field">
+
+                    <label>Address</label>
+
+                    <input
+                        pInputText
+                        class="w-full"
+                        name="address"
+                        [(ngModel)]="user.address"
+                        placeholder="Enter address">
+
+                </div>
+
+                <!-- City -->
+
+                <div class="row">
+
+                    <div class="field half">
+
+                        <label>City</label>
+
+                        <input
+                            pInputText
+                            class="w-full"
+                            name="city"
+                            [(ngModel)]="user.city">
+
+                    </div>
+
+                    <div class="field half">
+
+                        <label>Pincode</label>
+
+                        <input
+                            pInputText
+                            class="w-full"
+                            name="pincode"
+                            [(ngModel)]="user.pincode">
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="field">
+
+                    <label>Password</label>
+
+                    <p-password
+                        name="password"
+                        [(ngModel)]="user.password"
+                        [toggleMask]="true"
+                        [feedback]="true"
+                        styleClass="w-full">
+
+                    </p-password>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="field">
+
+                    <label>Confirm Password</label>
+
+                    <p-password
+                        name="confirmPassword"
+                        [(ngModel)]="confirmPassword"
+                        [toggleMask]="true"
+                        [feedback]="false"
+                        styleClass="w-full">
+
+                    </p-password>
+
+                </div>
+
+                <p-button
+
+                    label="Create Account"
+
+                    icon="pi pi-user-plus"
+
+                    severity="success"
+
+                    type="submit"
+
+                    styleClass="register-button w-full">
+
+                </p-button>
+
+            </form>
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a routerLink="/login">
+
+                    Login Here
+
+                </a>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>

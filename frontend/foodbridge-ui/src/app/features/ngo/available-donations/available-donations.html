@@ -1,0 +1,170 @@
+<p-toast></p-toast>
+
+<div class="page">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>
+                
+                Available Donations
+            </h2>
+
+            <p>
+                Reserve food donations before the deadline expires.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TABLE CARD ================= -->
+
+    <p-card>
+
+        <div class="toolbar">
+
+            <span class="p-input-icon-left">
+
+                <i class="pi pi-search"></i>
+
+                <input
+                    pInputText
+                    type="text"
+                    placeholder="Search Event..."
+                    [(ngModel)]="searchText">
+
+            </span>
+
+        </div>
+
+        <p-table
+            [value]="filteredDonations()"
+            [rows]="10"
+            [paginator]="true"
+            [rowsPerPageOptions]="[5,10,20]"
+            responsiveLayout="scroll"
+            stripedRows>
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th>Image</th>
+                    <th>Event</th>
+                    <th>Food Items</th>
+                    <th>Servings</th>
+                    <th>Weight</th>
+                    <th>Address</th>
+                    <th>Remaining Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="body" let-donation>
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            [src]="donation.imageUrl"
+                            alt="Food"
+                            width="90"
+                            height="70"
+                            class="food-image"
+                            onerror="this.src='assets/images/food.jpg'">
+
+                    </td>
+
+                    <td>
+
+                        <strong>{{ donation.eventName }}</strong>
+
+                    </td>
+
+                    <td>{{ donation.foodItems }}</td>
+
+                    <td>{{ donation.estimatedServings }}</td>
+
+                    <td>{{ donation.weight }} Kg</td>
+
+                    <td>{{ donation.address }}</td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="remainingTime(donation.expiryTime)"
+                            [severity]="remainingTime(donation.expiryTime) === 'Expired' ? 'danger' : 'success'">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <p-tag
+                            [value]="donation.status.replace('_',' ')"
+                            severity="info">
+                        </p-tag>
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            *ngIf="donation.status==='AVAILABLE'"
+                            pButton
+                            type="button"
+                            icon="pi pi-check-circle"
+                            label="Reserve"
+                            class="reserve-btn"
+                            (click)="reserve(donation.id)">
+                        </button>
+
+                        <p-tag
+                            *ngIf="donation.status!=='AVAILABLE'"
+                            [value]="donation.status.replace('_',' ')"
+                            severity="warn">
+                        </p-tag>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+
+                <tr>
+
+                    <td colspan="9">
+
+                        <div class="empty">
+
+                            
+
+                            <h3>No Available Donations</h3>
+
+                            <p>
+                                There are currently no food donations available.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </ng-template>
+
+        </p-table>
+
+    </p-card>
+
+</div>

@@ -1,0 +1,172 @@
+<p-toast></p-toast>
+
+<div class="dashboard">
+
+    <!-- HERO -->
+
+    <div class="hero-banner">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome, {{ adminName }} 👋
+            </h1>
+
+            <p>
+                Manage users, NGOs and food donations from one place.
+                Monitor FoodBridge activities in real time.
+            </p>
+
+            <div class="actions">
+
+                <p-button
+                    label="Users"
+                    icon="pi pi-users"
+                    styleClass="blue-btn"
+                    routerLink="/admin/users">
+                </p-button>
+
+                <p-button
+                    label="NGOs"
+                    icon="pi pi-building"
+                    styleClass="blue-outline-btn"
+                    routerLink="/admin/ngos">
+                </p-button>
+
+                <p-button
+                    label="Donations"
+                    icon="pi pi-box"
+                    styleClass="blue-outline-btn"
+                    routerLink="/admin/donations">
+                </p-button>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile-section">
+
+            <p-avatar
+                [label]="adminName.charAt(0)"
+                size="xlarge"
+                shape="circle"
+                class="profile-avatar"
+                (click)="profileVisible=true">
+            </p-avatar>
+
+            <h3>{{ adminName }}</h3>
+
+            <small>{{ adminRole }}</small>
+
+            <br><br>
+
+            <p-button
+                label="Logout"
+                icon="pi pi-sign-out"
+                severity="danger"
+                (onClick)="logout()">
+            </p-button>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards">
+
+        <div class="stat-card users">
+
+            <div class="icon">
+                <i class="pi pi-users"></i>
+            </div>
+
+            <h3>Total Users</h3>
+
+            <h1>{{ dashboard.totalUsers }}</h1>
+
+        </div>
+
+        <div class="stat-card ngos">
+
+            <div class="icon">
+                <i class="pi pi-building"></i>
+            </div>
+
+            <h3>Total NGOs</h3>
+
+            <h1>{{ dashboard.totalNGOs }}</h1>
+
+        </div>
+
+        <div class="stat-card verify">
+
+            <div class="icon">
+                <i class="pi pi-check-circle"></i>
+            </div>
+
+            <h3>Verified NGOs</h3>
+
+            <h1>{{ dashboard.verifiedNGOs }}</h1>
+
+        </div>
+
+        <div class="stat-card donations">
+
+            <div class="icon">
+                <i class="pi pi-box"></i>
+            </div>
+
+            <h3>Total Donations</h3>
+
+            <h1>{{ dashboard.totalDonations }}</h1>
+
+        </div>
+
+    </div>
+
+    <!-- DONATION STATS -->
+
+    <div class="cards">
+
+        <div class="stat-card available">
+
+            <div class="icon">
+                <i class="pi pi-check"></i>
+            </div>
+
+            <h3>Available</h3>
+
+            <h1>{{ dashboard.availableDonations }}</h1>
+
+        </div>
+
+        <div class="stat-card reserved">
+
+            <div class="icon">
+                <i class="pi pi-bookmark"></i>
+            </div>
+
+            <h3>Reserved</h3>
+
+            <h1>{{ dashboard.reservedDonations }}</h1>
+
+        </div>
+
+        <div class="stat-card collected">
+
+            <div class="icon">
+                <i class="pi pi-truck"></i>
+            </div>
+
+            <h3>Collected</h3>
+
+            <h1>{{ dashboard.collectedDonations }}</h1>
+
+        </div>
+
+    </div>
+
+</div>
