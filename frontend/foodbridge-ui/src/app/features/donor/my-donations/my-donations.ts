@@ -44,25 +44,31 @@ export class MyDonations implements OnInit {
 
   statusList = [
 
-    { label: 'All', value: '' },
+  { label: 'All', value: '' },
 
-    { label: 'AVAILABLE', value: 'AVAILABLE' },
+  { label: 'AVAILABLE', value: 'AVAILABLE' },
 
-    { label: 'RESERVED', value: 'RESERVED' },
+  { label: 'RESERVED', value: 'RESERVED' },
 
-    { label: 'VOLUNTEER_PENDING', value: 'VOLUNTEER_PENDING' },
+  { label: 'NGO_PICKED_UP', value: 'NGO_PICKED_UP' },
 
-    { label: 'NGO_PICKED_UP', value: 'NGO_PICKED_UP' },
+  { label: 'NGO_COMPLETED', value: 'NGO_COMPLETED' },
 
-    { label: 'VOLUNTEER_PICKED_UP', value: 'VOLUNTEER_PICKED_UP' },
+  { label: 'VOLUNTEER_PENDING', value: 'VOLUNTEER_PENDING' },
 
-    { label: 'DELIVERED', value: 'DELIVERED' },
+  { label: 'VOLUNTEER_PICKED_UP', value: 'VOLUNTEER_PICKED_UP' },
 
-    { label: 'ANIMAL_FEED', value: 'ANIMAL_FEED' },
+  { label: 'VOLUNTEER_COMPLETED', value: 'VOLUNTEER_COMPLETED' },
 
-    { label: 'COMPOST', value: 'COMPOST' }
+  { label: 'AQUA_PENDING', value: 'AQUA_PENDING' },
 
-  ];
+  { label: 'AQUA_PICKED_UP', value: 'AQUA_PICKED_UP' },
+
+  { label: 'COMPOST_PENDING', value: 'COMPOST_PENDING' },
+
+  { label: 'COMPOST_PICKED_UP', value: 'COMPOST_PICKED_UP' }
+
+];
 
   constructor(
 
@@ -153,64 +159,63 @@ export class MyDonations implements OnInit {
     case 'VOLUNTEER_PICKED_UP':
       return 'info';
 
-    case 'DELIVERED':
-      return 'success';
+    case 'NGO_COMPLETED':
+  return 'success';
 
-    case 'ANIMAL_FEED':
-      return 'success';
+case 'VOLUNTEER_COMPLETED':
+  return 'success';
 
-    case 'COMPOST':
-      return 'danger';
+case 'AQUA_PENDING':
+  return 'warn';
+
+case 'AQUA_PICKED_UP':
+  return 'success';
+
+case 'COMPOST_PENDING':
+  return 'warn';
+
+case 'COMPOST_PICKED_UP':
+  return 'danger';
 
     default:
       return 'secondary';
   }
 
 }
-  isReached(current: string, step: string): boolean {
+ isReached(current: string, step: string): boolean {
 
-    const order = [
-
-      'AVAILABLE',
-
-      'RESERVED',
-
-      'NGO_PICKED_UP',
-
-      'VOLUNTEER_PICKED_UP',
-
-      'DELIVERED',
-
-      'ANIMAL_FEED',
-
-      'COMPOST'
-
-    ];
-
-    if (step === 'PICKED') {
-
-      return current === 'NGO_PICKED_UP' ||
-
-             current === 'VOLUNTEER_PICKED_UP' ||
-
-             current === 'DELIVERED' ||
-
-             current === 'ANIMAL_FEED' ||
-
-             current === 'COMPOST';
-
-    }
-
-    if (step === 'COMPLETED') {
-
-      return current === 'ANIMAL_FEED' ||
-
-             current === 'COMPOST';
-
-    }
-
-    return order.indexOf(current) >= order.indexOf(step);
-
+  if (step === 'AVAILABLE') {
+    return true;
   }
 
+  if (step === 'RESERVED') {
+    return [
+      'RESERVED',
+      'NGO_PICKED_UP',
+      'NGO_COMPLETED'
+    ].includes(current);
+  }
+
+  if (step === 'PICKED') {
+    return [
+      'NGO_PICKED_UP',
+      'NGO_COMPLETED',
+      'VOLUNTEER_PICKED_UP',
+      'VOLUNTEER_COMPLETED',
+      'AQUA_PICKED_UP',
+      'COMPOST_PICKED_UP'
+    ].includes(current);
+  }
+
+  if (step === 'COMPLETED') {
+    return [
+      'NGO_COMPLETED',
+      'VOLUNTEER_COMPLETED',
+      'AQUA_PICKED_UP',
+      'COMPOST_PICKED_UP'
+    ].includes(current);
+  }
+
+  return false;
+}
 }
